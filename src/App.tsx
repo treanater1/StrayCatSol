@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Heart, Camera, Music, VolumeX } from 'lucide-react';
+import { Heart, Camera, Music, VolumeX, Globe, Twitter } from 'lucide-react';
 import meowSound from './meow.mp3';
 
 
@@ -46,6 +46,12 @@ const mockPhotos: CatPhoto[] = [
     url: '/photo_14_2024-12-14_14-28-46.jpg',
     liked: true,
     likeCount: 16
+  },
+  {
+    id: 7,
+    url: '/photo_21.jpeg',
+    liked: false,
+    likeCount: 19
   }
 ];
 
@@ -120,21 +126,44 @@ function App() {
                 <p className="text-sm text-gray-500">Photography for Stray Cats</p>
               </div>
             </div>
-            <button
-              onClick={toggleMusic}
-              className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
-                isPlaying 
-                  ? 'bg-orange-500 text-white shadow-lg' 
-                  : 'bg-gray-100 text-gray-600 hover:bg-orange-100 hover:text-orange-500'
-              }`}
-              title={isPlaying ? 'Müziği durdur' : 'Müzik çal'}
-            >
-              {isPlaying ? (
-                <VolumeX className="h-5 w-5" />
-              ) : (
-                <Music className="h-5 w-5" />
-              )}
-            </button>
+            <div className="flex items-center gap-2">
+              <button
+                onClick={toggleMusic}
+                className={`flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 ${
+                  isPlaying 
+                    ? 'bg-orange-500 text-white shadow-lg' 
+                    : 'bg-gray-100 text-gray-600 hover:bg-orange-100 hover:text-orange-500'
+                }`}
+                title={isPlaying ? 'stop music' : 'play music'}
+                aria-label={isPlaying ? 'stop music' : 'play music'}
+              >
+                {isPlaying ? (
+                  <VolumeX className="h-5 w-5" />
+                ) : (
+                  <Music className="h-5 w-5" />
+                )}
+              </button>
+              <a
+                href="https://pump.fun/profile/B7Ss1UGSsX7kv93sJ32fHxJrdYiWXqUhEi9g8AoY8Fqv" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-orange-100 hover:text-orange-500"
+                title="website"
+                aria-label="website"
+              >
+                <Globe className="h-5 w-5" />
+              </a>
+              <a
+                href="https://x.com/anyStrayCat"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="flex items-center justify-center w-12 h-12 rounded-full transition-all duration-300 bg-gray-100 text-gray-600 hover:bg-orange-100 hover:text-orange-500"
+                title="Twitter profile"
+                aria-label="Twitter profile"
+              >
+                <Twitter className="h-5 w-5" />
+              </a>
+            </div>
           </div>
         </div>
       </header>
